@@ -6,3 +6,28 @@
 .product{border:1px solid #22385c;border-radius:26px;transition:transform .2s,box-shadow .2s}
 .product:hover{transform:translateY(-5px);box-shadow:0 28px 60px rgba(10,22,40,.22)}
 .drawer{border-radius:24px 0 0 24px}
+/* Premium shop v4 */
+.store-tools{position:sticky;top:64px;z-index:40;backdrop-filter:blur(14px);background:rgba(10,22,40,.88);padding:14px 0;border-block:1px solid #22385c}
+.store-tools .store-wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chip,.tool-btn{border:1px solid #2b4a73;background:#10233f;color:#dbeafe;border-radius:999px;padding:10px 16px;font-weight:800;cursor:pointer}
+.chip.active{background:#4da3ff;color:#04101f;border-color:#4da3ff}
+.search,.sort{background:#fff;color:#101828;border:0;border-radius:999px;padding:11px 16px;min-height:44px}
+.search{flex:1;min-width:180px}
+.product{background:#fff;color:#101828;overflow:hidden;display:flex;flex-direction:column}
+.product img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.pbody{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.badge{align-self:flex-start;background:#e8f2ff;color:#0b4f9e;border-radius:999px;padding:4px 10px;font-size:.78rem;font-weight:900;letter-spacing:.04em;text-transform:uppercase}
+.stock{color:#067647;font-weight:800;font-size:.9rem}
+.price{font-size:1.55rem;font-weight:950;letter-spacing:-.02em}.compare{color:#667085;text-decoration:line-through;margin-left:8px}
+.actions{display:flex;gap:10px;margin-top:auto}.add,.details{min-height:48px;border-radius:999px;font-weight:900;cursor:pointer;padding:12px 18px}
+.add{background:#4da3ff;color:#04101f;border:0;flex:1}.details{background:#eef4fb;color:#0a1628;border:1px solid #d0ddee}
+.add:hover,.checkout:hover{filter:brightness(1.07)}
+.scrim{position:fixed;inset:0;background:rgba(3,10,22,.55);z-index:55}
+.no-scroll{overflow:hidden}
+.drawer label{display:block;font-weight:800;margin:14px 0 6px}.drawer input,.drawer select,.drawer textarea{width:100%;margin-top:6px;padding:12px;border:1px solid #d0ddee;border-radius:12px;font:inherit}
+.form-err{color:#b42318;font-weight:800;min-height:1.2em}
+#confirmBox{background:#ecfdf3;border:1px solid #a6f4c5;border-radius:16px;padding:16px;margin:16px 0}#confirmBox pre{white-space:pre-wrap;font:inherit}
+.mail-order{display:block;text-align:center;text-decoration:none;color:#04101f;margin-top:12px}
+:focus-visible{outline:3px solid #4da3ff;outline-offset:3px}
+@media(max-width:600px){.store-tools{top:56px}.actions{flex-direction:column}.store-hero{padding:56px 0 40px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.product:hover{transform:none}}
