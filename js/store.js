@@ -26,5 +26,5 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeCart();closeMo
 document.addEventListener('DOMContentLoaded',()=>{$('#search').addEventListener('input',render);$('#sort').addEventListener('change',render);$('#province').addEventListener('change',updateCart);$('#fulfil').addEventListener('change',updateCart);render();route()});
 window.addEventListener('hashchange',route);
 function route(){let m=location.hash.match(/^#product\/(.+)$/);if(m)showProduct(m[1])}
-window.KNORTH_SHOPIFY=window.KNORTH_SHOPIFY||{domain:null,storefrontAccessToken:null,variantIds:{}};/* Keita fills after Shopify setup: domain e.g. knorth.myshopify.com, variantIds {productId:'123456789'} */
-function shopifyCheckout(){let c=window.KNORTH_SHOPIFY;if(!c||!c.domain)return false;let parts=[];for(let id in cart){let v=c.variantIds[id];if(!v)return false;parts.push(v+':'+cart[id])}if(!parts.length)return false;location.href='https://'+c.domain+'/cart/'+parts.join(',');return true}window.KNORTH_TRACKING={metaPixelId:null,googleAdsId:null,ga4Id:null};/* Keita fills IDs; no pixel fires until set and consent handled */
+window.KNORTH_STRIPE=window.KNORTH_STRIPE||{paymentLinks:{}};/* Keita fills: paymentLinks {productId:'https://buy.stripe.com/...'} */
+function stripeCheckout(){let c=window.KNORTH_STRIPE;let ids=Object.keys(cart);if(!c||ids.length!==1||cart[ids[0]]!==1)return false;let link=c.paymentLinks[ids[0]];if(!link)return false;location.href=link;return true}
