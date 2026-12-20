@@ -18,7 +18,7 @@ let ref='KN-'+Date.now().toString(36).toUpperCase();
 let lines=Object.keys(cart).map(id=>{let p=KNORTH_PRODUCTS.find(x=>x.id===id);return cart[id]+' x '+p.name+' - '+money(p.price*cart[id])});
 let summary=[ref,name,email,phone,ful==='ship'?'Shipping: '+addr:'Edmonton pickup',prov].concat(lines).concat(['Subtotal '+money(t.sub),'Shipping '+money(t.ship),'Tax est. '+money(Math.round(t.tax)),'Total est. '+money(Math.round(t.total)),notes]).filter(Boolean).join('\n');
 localStorage.setItem('knorth-last-order',summary);
-if(shopifyCheckout())return;
+if(stripeCheckout())return;
 let box=$('#confirmBox');box.hidden=false;box.innerHTML='<h3>Order reserved: '+ref+'</h3><p>We confirm exact unit, battery health, warranty, delivery and send your secure payment link before you pay. No payment taken yet.</p><pre>'+summary.replace(/</g,'&lt;')+'</pre><a class="checkout mail-order" href="mailto:keita.linton@knorthtechnologies.ca?subject='+encodeURIComponent('K North Store order '+ref)+'&body='+encodeURIComponent(summary)+'">Email this order to K North</a>';
 box.scrollIntoView({behavior:'smooth'})}
 document.addEventListener('click',e=>{let b=e.target.closest('[data-action]');if(e.target.id==='modal')return closeModal();if(!b)return;let a=b.dataset.action;if(a==='open-cart')openCart();else if(a==='close-cart')closeCart();else if(a==='cat'){cat=b.dataset.cat;document.querySelectorAll('.chip').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',x===b)});render()}else if(a==='add')addCart(b.dataset.id);else if(a==='add-close'){addCart(b.dataset.id);closeModal()}else if(a==='details')showProduct(b.dataset.id);else if(a==='qty')changeQty(b.dataset.id,+b.dataset.d);else if(a==='close-modal')closeModal();else if(a==='checkout')checkout()});
