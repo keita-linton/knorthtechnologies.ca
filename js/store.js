@@ -27,4 +27,4 @@ document.addEventListener('DOMContentLoaded',()=>{$('#search').addEventListener(
 window.addEventListener('hashchange',route);
 function route(){let m=location.hash.match(/^#product\/(.+)$/);if(m)showProduct(m[1])}
 window.KNORTH_SHOPIFY=window.KNORTH_SHOPIFY||{domain:null,storefrontAccessToken:null,variantIds:{}};/* Keita fills after Shopify setup: domain e.g. knorth.myshopify.com, variantIds {productId:'123456789'} */
-function shopifyCheckout(){let c=window.KNORTH_SHOPIFY;if(!c||!c.domain)return false;let parts=[];for(let id in cart){let v=c.variantIds[id];if(!v)return false;parts.push(v+':'+cart[id])}if(!parts.length)return false;location.href='https://'+c.domain+'/cart/'+parts.join(',');return true}
+function shopifyCheckout(){let c=window.KNORTH_SHOPIFY;if(!c||!c.domain)return false;let parts=[];for(let id in cart){let v=c.variantIds[id];if(!v)return false;parts.push(v+':'+cart[id])}if(!parts.length)return false;location.href='https://'+c.domain+'/cart/'+parts.join(',');return true}window.KNORTH_TRACKING={metaPixelId:null,googleAdsId:null,ga4Id:null};/* Keita fills IDs; no pixel fires until set and consent handled */
